@@ -1,0 +1,1 @@
+# sobrecarga-sincronizacao-eficiencia
