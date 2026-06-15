@@ -1,0 +1,8 @@
+n,L3_per_thread_MiB,matrix_MiB,fits_single_matrix,contention_level
+1,24.0,11.0,True,none
+2,12.0,11.0,True,low
+4,6.0,11.0,False,moderate
+8,3.0,11.0,False,severe
+11,2.2,11.0,False,severe
+16,1.5,11.0,False,severe
+22,1.1,11.0,False,severe

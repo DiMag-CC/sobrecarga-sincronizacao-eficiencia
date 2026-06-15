@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "amdahl-wsl2-smt"
+version = "2.0.0"
+description = "Empirical evaluation of synchronization overhead and SMT efficiency under WSL2"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Diego Magnata", email = "diegoferreiramagnata@gmail.com"},
+]
+keywords = ["amdahl", "parallel-computing", "wsl2", "smt", "openmp", "benchmarking"]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.7.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.3.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,67 @@
+# =============================================================================
+# Experiment Configuration
+# Paper: "Amdahl na Prática: Avaliação de Sobrecarga de Sincronização
+#         e Eficiência de SMT em Ambientes Virtualizados (WSL2)"
+# Author: Diego Magnata – CESAR School
+# =============================================================================
+
+experiment:
+  name: "amdahl_wsl2_smt_overhead"
+  version: "2.0"
+  description: >
+    Empirical evaluation of synchronization and thread-management overhead
+    in dense matrix multiplication under WSL2, using Amdahl's Law as
+    theoretical framework.
+
+workload:
+  type: "dense_matrix_multiplication"
+  matrix_size: 1200
+  precision: "double"          # float64, 8 bytes per element
+  matrix_memory_mib: 11.0      # 1200^2 * 8 / 1024^2 ≈ 11 MiB per matrix
+  total_memory_mib: 33.0       # 3 matrices (A, B, C)
+  parallelization: "openmp"
+  schedule: "static"
+
+threads:
+  values: [1, 2, 4, 8, 11, 16, 22]
+  physical_cores: 11
+  logical_threads: 22
+
+repetitions:
+  warmup: 2                    # discarded before measurement
+  measured: 5                  # reported
+  base_seed: 42                # seed = 42 + repetition_index
+
+hardware:
+  processor: "Intel Core Ultra 7 155H"
+  architecture: "x86-64 Meteor Lake Hybrid"
+  p_cores: 6
+  e_cores: 5
+  total_cores: 11
+  smt_threads_per_core: 2
+  total_threads: 22
+  frequency_base_ghz: 2.995
+  frequency_boost_ghz: 5.0
+  cache_l1d_total_kib: 528
+  cache_l1i_total_kib: 704
+  cache_l2_total_mib: 22
+  cache_l3_shared_mib: 24
+  ram_available_gb: 7.5
+
+environment:
+  host_os: "Windows 11"
+  guest_os: "Linux (WSL2, Hyper-V kernel)"
+  compiler: "GCC 11"
+  compiler_flags: "-O3 -march=native -fopenmp"
+  timer: "clock_gettime(CLOCK_MONOTONIC)"
+
+metrics:
+  speedup: "T(1) / T(n)"
+  efficiency: "Speedup(n) / n * 100%"
+  cv: "std(T) / mean(T) * 100%"
+
+model:
+  amdahl_classic: "S(n) = 1 / ((1-p) + p/n)"
+  amdahl_overhead: "T(n) = T_par/n + T_ov(n)"
+  fitting_method: "nonlinear_least_squares"
+  fitting_library: "scipy.optimize.curve_fit"

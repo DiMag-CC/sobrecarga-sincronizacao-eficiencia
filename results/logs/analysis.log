@@ -1,0 +1,40 @@
+2026-06-15 23:05:22,305 [INFO] ======================================================================
+2026-06-15 23:05:22,306 [INFO] Amdahl WSL2 SMT Overhead — Complete Analysis Pipeline
+2026-06-15 23:05:22,306 [INFO] ======================================================================
+2026-06-15 23:05:22,306 [INFO] [1/7] Loading raw data...
+2026-06-15 23:05:22,309 [INFO]   Loaded 35 rows: 7 thread configs × 5 repetitions
+2026-06-15 23:05:22,309 [INFO] [2/7] Computing metrics (speedup, efficiency, CV)...
+2026-06-15 23:05:22,316 [INFO]   Metrics computed for n = [1, 2, 4, 8, 11, 16, 22]
+2026-06-15 23:05:22,317 [INFO]   Speedup range: 1.000x to 5.901x
+2026-06-15 23:05:22,317 [INFO]   Peak speedup at n = 11
+2026-06-15 23:05:22,317 [INFO] [3/7] Fitting Amdahl's Law via non-linear regression...
+2026-06-15 23:05:22,324 [INFO]   p = 0.8766 ± 0.0170
+2026-06-15 23:05:22,324 [INFO]   (1-p) = 0.1234 (effective overhead fraction)
+2026-06-15 23:05:22,324 [INFO]   S_max = 8.10x
+2026-06-15 23:05:22,324 [INFO]   R² = 0.7832
+2026-06-15 23:05:22,325 [INFO] [4/7] Performing variance and outlier analysis...
+2026-06-15 23:05:22,332 [INFO]   n=22 outlier: 0.3610s (1.57x trimmed mean)
+2026-06-15 23:05:22,332 [INFO]   n=22 full: speedup=4.867x, eff=22.12%
+2026-06-15 23:05:22,332 [INFO]   n=22 trimmed: speedup=5.426x, eff=24.66%
+2026-06-15 23:05:22,332 [INFO] [5/7] Computing cache contention analysis...
+2026-06-15 23:05:22,333 [INFO] [6/7] Saving tables...
+2026-06-15 23:05:22,440 [INFO]   Table 2 (main results) saved
+2026-06-15 23:05:22,442 [INFO]   Table 3 (cache analysis) saved
+2026-06-15 23:05:22,443 [INFO]   Variance analysis table saved
+2026-06-15 23:05:22,444 [INFO]   Amdahl fit summary saved
+2026-06-15 23:05:22,445 [INFO]   Processed metrics saved to data/processed/metrics.csv
+2026-06-15 23:05:22,445 [INFO] [7/7] Generating figures...
+2026-06-15 23:05:24,477 [INFO] ======================================================================
+2026-06-15 23:05:24,477 [INFO] ANALYSIS COMPLETE — Summary of Key Results
+2026-06-15 23:05:24,477 [INFO] ======================================================================
+2026-06-15 23:05:24,477 [INFO]   Amdahl fit: p = 0.8766 ± 0.017
+2026-06-15 23:05:24,477 [INFO]   Effective overhead: (1-p) = 12.3%
+2026-06-15 23:05:24,478 [INFO]   Peak speedup: 5.901x at n=11
+2026-06-15 23:05:24,479 [INFO]   Speedup at n=22: 4.867x (BELOW peak — non-monotonic)
+2026-06-15 23:05:24,479 [INFO]   CV regime transition: stable (≤11 threads) → unstable (≥16 threads)
+2026-06-15 23:05:24,479 [INFO] 
+2026-06-15 23:05:24,480 [INFO] Output files:
+2026-06-15 23:05:24,480 [INFO]   Tables:  results/tables/
+2026-06-15 23:05:24,480 [INFO]   Figures: results/figures/
+2026-06-15 23:05:24,480 [INFO]   Logs:    results/logs/analysis.log
+2026-06-15 23:05:24,480 [INFO]   Data:    data/processed/metrics.csv
